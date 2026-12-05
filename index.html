@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pata · Bangladesh's Medicinal Plant Archive</title>
+<meta name="description" content="A bilingual, open-access archive of 60 medicinal plants of Bangladesh with Bangla names, folk uses, habitats and an AI guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+</head><body>
+<header class="nav"><a class="brand" href="#home"><b>পাতা</b> Pata</a>
+<nav id="nav"><a href="#archive">Archive</a><a href="#atlas">Atlas</a><a href="#quiz">Quiz</a><a href="#guide">Ask AI</a><a href="#quotes">Quotes</a><a href="#about">About & data</a></nav></header>
+<main>
+<section id="p-home" class="page">
+ <div class="hero"><p class="bn-giant" aria-hidden="true">পাতা</p>
+  <div class="hero-grid"><div class="hero-in"><h1>Leaves that heal, names that last.</h1>
+  <p class="lead">A bilingual archive of <span id="n-plants">60</span> medicinal plants from Bangladesh: Bangla names, Latin names, traditional uses and where they grow.</p>
+  <form id="hero-search"><input id="hero-q" placeholder="Try “cough”, “নিম” or “turmeric”" aria-label="Search plants"><button>Search archive</button></form>
+  <div class="chips" id="hero-chips"></div></div>
+  <div class="hero-art" aria-hidden="true"><img src="assets/hero/h2.jpg" alt=""><img src="assets/hero/h1.jpg" alt=""><img src="assets/hero/h3.jpg" alt=""><img class="dot" src="assets/hero/h4.jpg" alt=""></div></div></div>
+ <div class="wrap"><div class="trio">
+  <a href="#atlas"><h3>See where they grow</h3><p>Filter by habitat and by world region.</p></a>
+  <a href="#quiz"><h3>Play Pata-Chino</h3><p>Can you name the plant from its photo?</p></a>
+  <a href="#guide"><h3>Ask Brikkho-AI</h3><p>A Gemma-powered guide that only uses this archive.</p></a></div>
+ <p class="note">This archive records cultural knowledge. It does not give medical advice.</p></div>
+</section>
+
+<section id="p-archive" class="page wrap"><h2>The leaf archive</h2>
+ <div class="tools"><input id="q" type="search" placeholder="Search by Bangla, English or Latin name, or by use" aria-label="Search"><select id="sort" aria-label="Sort"><option value="en">A–Z (English)</option><option value="la">A–Z (Latin)</option><option value="fam">By family</option></select></div>
+ <div class="chips" id="cat-chips"></div><p id="count" class="muted"></p><div class="grid" id="grid"></div></section>
+
+<section id="p-atlas" class="page wrap"><h2>Habitat and distribution atlas</h2>
+ <p class="lead2">Habitats are broad interpretations drawn from reference sources, not complete surveys.</p>
+ <h3>Where to find them</h3>
+ <div class="mapwrap"><svg id="bdmap" viewBox="0 0 430 605" role="img" aria-label="Map of Bangladesh with plant regions"></svg>
+  <div class="mappanel"><label>Find a plant <select id="map-plant"></select></label><p id="map-info" class="muted"></p><div class="grid small" id="map-grid"></div></div></div>
+ <p class="note">Indicative map: regions are matched by habitat type, not by a field survey.</p>
+ <h3>Habitat types</h3><div class="chips" id="hab-chips"></div><div class="bars" id="hab-bars"></div>
+ <h3>Where they occur worldwide</h3><div class="chips" id="world-chips"></div><p id="atlas-count" class="muted"></p><div class="grid small" id="atlas-grid"></div></section>
+
+<section id="p-quiz" class="page wrap narrow"><h2>Pata-Chino</h2><p class="lead2">Name the plant from its photo. Ten questions.</p><div id="quiz-box" class="panel"></div></section>
+
+<section id="p-guide" class="page wrap narrow"><h2>Brikkho-AI</h2>
+ <p class="lead2">Ask about a plant or a traditional use. Answers come only from this archive. It does not diagnose or prescribe.</p>
+ <div class="panel ai-setup-note">
+  <b>AI connection</b>
+  <p>The site owner must connect the secure Cloudflare Worker described in <b>README.md</b>. Visitors never enter an API key. Until the Worker is connected, this guide can still show matching archive records.</p>
+ </div>
+ <div id="chat" class="chat" aria-live="polite"></div>
+ <form id="chat-form"><input id="chat-q" placeholder="e.g. Which plants are used for cough?" aria-label="Your question"><button>Ask</button></form>
+ <p class="note">Not medical advice. See a doctor for any health concern.</p></section>
+
+<section id="p-quotes" class="page wrap"><h2>Quotes</h2>
+ <p class="lead2">Bangla sayings, proverbs and folk verse about plants. Tap a plant name to open its record.</p>
+ <div class="chips" id="quote-filter"></div><div class="qgrid" id="quote-cards"></div>
+ <p class="note">Khonar Bochon wording varies by region, and proverbs have no single author. Check a published collection before you cite one.</p>
+ <details class="panel"><summary>Add your own quote</summary>
+  <form id="quote-form"><label>Quote or note<textarea id="quote-text" rows="3" required placeholder="Paste a quotation or write a short field note…"></textarea></label><label>Source<input id="quote-source" placeholder="Author, book, page or URL"></label><label>Related plant (optional)<input id="quote-plant" placeholder="e.g. তুলসী / Holy basil"></label><button>Save quote</button></form></details>
+ <div class="quote-heading"><h3>Your saved quotes</h3><button id="clear-quotes" class="quiet">Reset</button></div><div id="quote-list" class="quote-list"></div>
+ <p class="note">Your quotes are saved only in this browser.</p></section>
+
+<section id="p-about" class="page wrap narrow"><h2>About, method and data</h2>
+ <div class="panel"><h3>Research question</h3><p>How can a bilingual, open-access web archive turn computational image datasets into a culturally grounded record of Bangladeshi ethnobotanical heritage?</p></div>
+ <div class="panel"><h3>Frameworks</h3><p>Postcolonial digital humanities (Bangla names carry equal weight to Latin names), critical archive theory (selection decisions and gaps are stated), and FAIR and CARE data principles (open data, attribution, care).</p></div>
+ <div class="panel"><h3>Limits we state openly</h3><ul><li>No fieldwork with healers yet.</li><li>Uses are summarised from general references and need checking against Yusuf et al. (2009).</li><li>Photos load live from Wikipedia and Wikimedia Commons under their own licences. Some plants may show no photo.</li><li>Habitat and range are broad interpretations.</li><li>Every entry documents culture. It is not a treatment.</li></ul></div>
+ <div class="panel"><h3>Download the data</h3><p>Open dataset of all records.</p><button id="dl-json">Download JSON</button> <button id="dl-csv">Download CSV</button></div></section>
+</main>
+<dialog id="dlg"><form method="dialog"><button class="x" aria-label="Close">×</button></form><div id="dlg-body"></div></dialog>
+<footer>Pata · A Digital Humanities project · Cultural record, not medical advice.</footer>
+<script src="config.js?v=6"></script><script src="data.js?v=5"></script><script src="map.js?v=5"></script><script src="quotes.js?v=5"></script><script src="app.js?v=5"></script></body></html>

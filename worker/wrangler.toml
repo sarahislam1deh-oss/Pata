@@ -1,0 +1,8 @@
+name = "pata-gemma-proxy"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Your GitHub Pages address, no trailing slash and no path. Add more origins with commas.
+ALLOWED_ORIGINS = "https://YOUR-USERNAME.github.io"
+MODEL = "gemma-3-27b-it"
