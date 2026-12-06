@@ -1,7 +1,6 @@
-// Public site configuration. This file is safe to commit to GitHub Pages.
-// After deploying the Cloudflare Worker in /worker, paste its URL below.
-// Example: https://pata-gemma-proxy.your-subdomain.workers.dev
-// Never paste your Google/Gemini API key in this file.
+// The current Brikkho-AI chat is fully offline and does not use this setting.
+// Keep the object for compatibility with older versions of the site.
+// Never paste a Google/Gemini API key in this file.
 window.PATA_AI = {
   proxy: "",
 };
