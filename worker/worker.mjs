@@ -34,7 +34,7 @@ export default {
     try { prompt = String((await req.json()).prompt || ""); } catch { return send({ error: "Bad request." }, 400); }
     if (!prompt.trim() || prompt.length > 6000) return send({ error: "Question is empty or too long." }, 400);
 
-    const model = env.MODEL || "gemma-3-27b-it";
+    const model = env.MODEL || "gemini-3.5-flash-lite";
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const r = await fetch(url, {
       method: "POST",

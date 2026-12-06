@@ -48,8 +48,8 @@
  <details id="ai-settings" class="panel"><summary>Connect live AI (Gemini / Gemma)</summary>
   <p class="muted">For GitHub Pages, never commit an API key to this repository. Either deploy the included Cloudflare Worker (<code>worker/</code>) and set <code>proxy</code> in <code>config.js</code> for all visitors, or paste your own Google AI Studio key below (stored only in this browser).</p>
   <form id="ai-key-form" class="ai-key-form">
-   <label>Google AI Studio API key<input id="ai-key" type="password" autocomplete="off" placeholder="AIza..."></label>
-   <label>Model<select id="ai-model"><option value="gemma-3-27b-it">Gemma 3 27B (gemma-3-27b-it)</option><option value="gemini-2.5-flash">Gemini 2.5 Flash (gemini-2.5-flash)</option><option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option></select></label>
+   <label>Google AI Studio API key<input id="ai-key" type="password" autocomplete="off" placeholder="AQ... or AIza..."></label>
+   <label>Model<select id="ai-model"><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option><option value="gemini-3.5-flash">Gemini 3.5 Flash (gemini-3.5-flash)</option><option value="gemma-3-27b-it">Gemma 3 27B (gemma-3-27b-it)</option></select></label>
    <div class="ai-key-actions"><button type="submit">Save in browser</button><button type="button" id="ai-key-clear" class="quiet">Remove key</button></div>
   </form>
  </details>
@@ -68,4 +68,4 @@
 </main>
 <dialog id="dlg"><form method="dialog"><button class="x" aria-label="Close">×</button></form><div id="dlg-body"></div></dialog>
 <footer>Pata · A Digital Humanities project · Cultural record, not medical advice.</footer>
-<script src="config.js?v=7"></script><script src="data.js?v=5"></script><script src="map.js?v=5"></script><script src="quotes.js?v=6"></script><script src="app.js?v=7"></script></body></html>
+<script src="config.js?v=7"></script><script src="data.js?v=5"></script><script src="map.js?v=5"></script><script src="quotes.js?v=6"></script><script src="app.js?v=8"></script></body></html>

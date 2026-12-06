@@ -137,7 +137,8 @@ function showQ(){const box=$('#quiz-box'),i=quiz.n-1;
     b.onclick=()=>{$$('.opt').forEach(x=>x.disabled=true);const right=o===q.p;if(right)quiz.score++;b.classList.add(right?'ok':'no');
       if(!right)$$('.opt')[q.opts.indexOf(q.p)].classList.add('ok');const n=document.createElement('button');n.textContent=quiz.n===quiz.qs.length?'See score':'Next';n.onclick=()=>{quiz.n++;showQ()};box.append(n)};box.append(b)})}
 const SYN={cold:'cough',flu:'cough',sugar:'diabetes',stomach:'digestion',gas:'digestion',wound:'ulcers',cut:'ulcers',brain:'memory',bp:'heart',pressure:'heart',kidney:'urinary',hair:'skin',tooth:'pain',throat:'cough',কাশি:'cough',সর্দি:'cough',গলা:'cough',জ্বর:'fever',ত্বক:'skin',চুল:'skin',ডায়াবেটিস:'diabetes',ডায়াবেটিস:'diabetes',চিনি:'diabetes',পেট:'digestion',হজম:'digestion',গ্যাস:'digestion',ক্ষত:'ulcers',ঘা:'ulcers',স্মৃতি:'memory',হৃদরোগ:'heart',হৃদপিণ্ড:'heart',রক্তচাপ:'heart',ব্যথা:'pain',দাঁত:'pain',প্রস্রাব:'urinary',রোগ:'immunity'};
-const AI_KEY_LS='pata-ai-key',AI_MODEL_LS='pata-ai-model',DEFAULT_AI_MODEL='gemma-3-27b-it';
+const AI_KEY_LS='pata-ai-key',AI_MODEL_LS='pata-ai-model',DEFAULT_AI_MODEL='gemini-3.5-flash-lite';
+const RETIRED_MODELS=new Set(['gemini-2.5-flash','gemini-2.5-flash-lite']);
 const AI_SAMPLES=['Which plants are used for cough?','Tell me about তুলসী (Holy basil)','নিম গাছের ব্যবহার কী?','Plants for skin & wounds'];
 let chatHistory=[],lastPlants=[];
 function retrieve(q){const t=q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>1).flatMap(x=>SYN[x]?[x,SYN[x]]:[x]);return P.map(p=>{const h=searchText(p);return[t.filter(x=>h.includes(x)).length,p]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])}
@@ -202,7 +203,9 @@ function aiMode(){
   const proxy=(window.PATA_AI?.proxy||'').trim().replace(/\/+$/,'');
   if(proxy)return{type:'proxy',proxy};
   const key=(ls.get(AI_KEY_LS,'')||'').trim();
-  const model=ls.get(AI_MODEL_LS,DEFAULT_AI_MODEL)||DEFAULT_AI_MODEL;
+  const rawModel=ls.get(AI_MODEL_LS,DEFAULT_AI_MODEL)||DEFAULT_AI_MODEL;
+  const model=RETIRED_MODELS.has(rawModel)?DEFAULT_AI_MODEL:rawModel;
+  if(model!==rawModel)ls.set(AI_MODEL_LS,model);
   if(key)return{type:'key',key,model};
   return{type:'local'};
 }
@@ -264,7 +267,9 @@ async function sendChat(q){
 }
 $('#chat-form').onsubmit=e=>{e.preventDefault();sendChat($('#chat-q').value)};
 $('#chat-clear').onclick=resetChat;
-$('#ai-model').value=ls.get(AI_MODEL_LS,DEFAULT_AI_MODEL)||DEFAULT_AI_MODEL;
+const savedModel=ls.get(AI_MODEL_LS,DEFAULT_AI_MODEL)||DEFAULT_AI_MODEL;
+$('#ai-model').value=RETIRED_MODELS.has(savedModel)?DEFAULT_AI_MODEL:savedModel;
+if($('#ai-model').value!==savedModel)ls.set(AI_MODEL_LS,$('#ai-model').value);
 $('#ai-key').value=ls.get(AI_KEY_LS,'')||'';
 $('#ai-key-form').onsubmit=e=>{
   e.preventDefault();
