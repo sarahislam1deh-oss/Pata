@@ -4,8 +4,9 @@ const hits = new Map(); // best-effort per-IP limiter (resets when the worker re
 export default {
   async fetch(req, env) {
     const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
-    const origin = req.headers.get("Origin") || "";
-    const ok = allowed.includes(origin);
+    const origin = (req.headers.get("Origin") || "").replace(/\/+$/, "");
+    const normalizedAllowed = allowed.map(s => s.replace(/\/+$/, ""));
+    const ok = normalizedAllowed.includes(origin);
     const cors = {
       "Access-Control-Allow-Origin": ok ? origin : allowed[0] || "",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -40,7 +41,7 @@ export default {
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 400, temperature: 0.4 },
+        generationConfig: { maxOutputTokens: 800, temperature: 0.4 },
       }),
     });
     const j = await r.json().catch(() => ({}));

@@ -5,7 +5,7 @@
 <meta name="description" content="A bilingual, open-access archive of 60 medicinal plants of Bangladesh with Bangla names, folk uses, habitats and an AI guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head><body>
 <header class="nav"><a class="brand" href="#home"><b>পাতা</b> Pata</a>
 <nav id="nav"><a href="#archive">Archive</a><a href="#atlas">Atlas</a><a href="#quiz">Quiz</a><a href="#guide">Ask AI</a><a href="#quotes">Quotes</a><a href="#about">About & data</a></nav></header>
@@ -40,23 +40,25 @@
 <section id="p-quiz" class="page wrap narrow"><h2>Pata-Chino</h2><p class="lead2">Name the plant from its photo. Ten questions.</p><div id="quiz-box" class="panel"></div></section>
 
 <section id="p-guide" class="page wrap narrow"><h2>Brikkho-AI</h2>
- <p class="lead2">Ask about a plant or a traditional use. Answers come only from this archive. It does not diagnose or prescribe.</p>
- <div class="panel ai-setup-note">
-  <b>Offline archive assistant</b>
-  <p>This chat works directly in your browser using the plants and cultural records in this archive. It does not need an API key or internet AI service. It does not diagnose or prescribe.</p>
- </div>
+ <p class="lead2">Ask about a plant, traditional use, or Bangla saying. Answers stay grounded in this archive and do not diagnose or prescribe.</p>
+ <div class="ai-bar"><span id="ai-status" class="ai-badge">Archive mode</span><button type="button" id="chat-clear" class="quiet">New chat</button></div>
+ <div class="chips" id="ai-prompts"></div>
  <div id="chat" class="chat" aria-live="polite"></div>
- <form id="chat-form"><input id="chat-q" placeholder="e.g. Which plants are used for cough?" aria-label="Your question"><button>Ask</button></form>
+ <form id="chat-form"><input id="chat-q" placeholder="e.g. Which plants are used for cough? বা নিম গাছের ব্যবহার কী?" aria-label="Your question"><button id="chat-send">Ask</button></form>
+ <details id="ai-settings" class="panel"><summary>Connect live AI (Gemini / Gemma)</summary>
+  <p class="muted">For GitHub Pages, never commit an API key to this repository. Either deploy the included Cloudflare Worker (<code>worker/</code>) and set <code>proxy</code> in <code>config.js</code> for all visitors, or paste your own Google AI Studio key below (stored only in this browser).</p>
+  <form id="ai-key-form" class="ai-key-form">
+   <label>Google AI Studio API key<input id="ai-key" type="password" autocomplete="off" placeholder="AIza..."></label>
+   <label>Model<select id="ai-model"><option value="gemma-3-27b-it">Gemma 3 27B (gemma-3-27b-it)</option><option value="gemini-2.5-flash">Gemini 2.5 Flash (gemini-2.5-flash)</option><option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option></select></label>
+   <div class="ai-key-actions"><button type="submit">Save in browser</button><button type="button" id="ai-key-clear" class="quiet">Remove key</button></div>
+  </form>
+ </details>
  <p class="note">Not medical advice. See a doctor for any health concern.</p></section>
 
 <section id="p-quotes" class="page wrap"><h2>Quotes</h2>
  <p class="lead2">Bangla sayings, proverbs and folk verse about plants. Tap a plant name to open its record.</p>
- <div class="chips" id="quote-filter"></div><div class="qgrid" id="quote-cards"></div>
- <p class="note">Khonar Bochon wording varies by region, and proverbs have no single author. Check a published collection before you cite one.</p>
- <details class="panel"><summary>Add your own quote</summary>
-  <form id="quote-form"><label>Quote or note<textarea id="quote-text" rows="3" required placeholder="Paste a quotation or write a short field note…"></textarea></label><label>Source<input id="quote-source" placeholder="Author, book, page or URL"></label><label>Related plant (optional)<input id="quote-plant" placeholder="e.g. তুলসী / Holy basil"></label><button>Save quote</button></form></details>
- <div class="quote-heading"><h3>Your saved quotes</h3><button id="clear-quotes" class="quiet">Reset</button></div><div id="quote-list" class="quote-list"></div>
- <p class="note">Your quotes are saved only in this browser.</p></section>
+ <div class="chips" id="quote-kind-filter"></div><div class="chips" id="quote-filter"></div><p id="quote-count" class="muted"></p><div class="qgrid" id="quote-cards"></div>
+ <p class="note">Khonar Bochon wording varies by region, and proverbs have no single author. Check a published collection before you cite one.</p></section>
 
 <section id="p-about" class="page wrap narrow"><h2>About, method and data</h2>
  <div class="panel"><h3>Research question</h3><p>How can a bilingual, open-access web archive turn computational image datasets into a culturally grounded record of Bangladeshi ethnobotanical heritage?</p></div>
@@ -66,4 +68,4 @@
 </main>
 <dialog id="dlg"><form method="dialog"><button class="x" aria-label="Close">×</button></form><div id="dlg-body"></div></dialog>
 <footer>Pata · A Digital Humanities project · Cultural record, not medical advice.</footer>
-<script src="config.js?v=6"></script><script src="data.js?v=5"></script><script src="map.js?v=5"></script><script src="quotes.js?v=5"></script><script src="app.js?v=5"></script></body></html>
+<script src="config.js?v=7"></script><script src="data.js?v=5"></script><script src="map.js?v=5"></script><script src="quotes.js?v=6"></script><script src="app.js?v=7"></script></body></html>

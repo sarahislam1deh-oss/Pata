@@ -19,13 +19,13 @@ A plain HTML, CSS and JavaScript site ready for GitHub Pages. There is no build 
 
 The site will then work as a static GitHub Pages website. The chat is already included; no `config.js` change is needed.
 
-## How the offline chat works
+## How Brikkho-AI works on GitHub Pages
 
-The chat is a small rule-based assistant, not a live online AI model. It searches the plant records in `data.js` and returns relevant archive information. It understands plant names and common topics such as cough, skin, digestion, diabetes, memory, fever, pain and urinary use. It also supports Bangla plant names and simple Bangla questions.
+Brikkho-AI supports three modes while keeping API keys out of your public GitHub repository:
 
-This design avoids exposing an API key and works on GitHub Pages without any server setup. It is intentionally limited to the archive and does not diagnose, prescribe doses or promise cures.
-
-The `worker` folder is retained as an optional future upgrade path, but it is not needed for the current chat.
+1. **Built-in offline archive mode (default):** Works immediately on GitHub Pages with no API key or server by matching questions against `data.js`.
+2. **Live AI via Cloudflare Worker (recommended for public visitors):** Deploy `worker/worker.mjs` with your `GEMINI_API_KEY` stored as a Cloudflare secret (`wrangler secret put GEMINI_API_KEY`), set your GitHub Pages origin in `worker/wrangler.toml`, and paste the `.workers.dev` URL into `config.js` (`proxy: "https://..."`). See `worker/README.md`.
+3. **Live AI via browser key:** Visitors can open **Connect live AI (Gemini / Gemma)** on the Ask AI tab and paste a Google AI Studio key into their own browser (`localStorage`). Never commit an API key to `config.js` or GitHub.
 
 ## Edit plant data
 
