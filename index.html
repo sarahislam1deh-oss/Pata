@@ -46,7 +46,7 @@
  <div id="chat" class="chat" aria-live="polite"></div>
  <form id="chat-form"><input id="chat-q" placeholder="e.g. Which plants are used for cough? বা নিম গাছের ব্যবহার কী?" aria-label="Your question"><button id="chat-send">Ask</button></form>
  <details id="ai-settings" class="panel"><summary>Connect live AI (Gemini / Gemma)</summary>
-  <p class="muted">For GitHub Pages, never commit an API key to this repository. Either deploy the included Cloudflare Worker (<code>worker/</code>) and set <code>proxy</code> in <code>config.js</code> for all visitors, or paste your own Google AI Studio key below (stored only in this browser).</p>
+  <p class="muted">Learning demo mode is preconfigured for this class site. The key is saved automatically in this browser on first use. Choose a model below and press Save in browser if you change it. For private or production sites, use the included Cloudflare Worker instead.</p>
   <form id="ai-key-form" class="ai-key-form">
    <label>Google AI Studio API key<input id="ai-key" type="password" autocomplete="off" placeholder="AQ... or AIza..."></label>
    <label>Model<select id="ai-model"><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option><option value="gemini-3.5-flash">Gemini 3.5 Flash (gemini-3.5-flash)</option><option value="gemma-3-27b-it">Gemma 3 27B (gemma-3-27b-it)</option></select></label>

@@ -1,4 +1,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// Learning-demo convenience: this public browser key is intentionally preconfigured for the class site.
+// Do not reuse this pattern for a private or production application.
+const AUTO_DEMO_AI_KEY='AQ.Ab8RN6JxPwrUsXbi1QNDg3aQXCoBfIblvdBiulVHq_YPIZxhHg';
 const CATS={cough:'Cough & cold',skin:'Skin',diabetes:'Blood sugar',memory:'Memory',heart:'Heart',ulcers:'Ulcers & wounds',digestion:'Digestion',fever:'Fever',pain:'Pain',immunity:'Immunity',urinary:'Urinary'};
 const HAB={H:'Homestead',G:'Garden & roadside',F:'Forest & hill',W:'Wetland'};
 const WORLD={S:'South Asia',E:'Southeast Asia',A:'Africa',M:'Americas',U:'Europe & Mediterranean'};
@@ -202,7 +205,8 @@ Visitor question: ${q}`;
 function aiMode(){
   const proxy=(window.PATA_AI?.proxy||'').trim().replace(/\/+$/,'');
   if(proxy)return{type:'proxy',proxy};
-  const key=(ls.get(AI_KEY_LS,'')||'').trim();
+  let key=(ls.get(AI_KEY_LS,'')||'').trim();
+  if(!key&&AUTO_DEMO_AI_KEY){key=AUTO_DEMO_AI_KEY;ls.set(AI_KEY_LS,key)}
   const rawModel=ls.get(AI_MODEL_LS,DEFAULT_AI_MODEL)||DEFAULT_AI_MODEL;
   const model=RETIRED_MODELS.has(rawModel)?DEFAULT_AI_MODEL:rawModel;
   if(model!==rawModel)ls.set(AI_MODEL_LS,model);
