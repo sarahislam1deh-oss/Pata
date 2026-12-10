@@ -90,11 +90,15 @@ function fillImg(box,p){
   const onRemoteFail=()=>{if(cache[p.id]){delete cache[p.id];ls.set(IMG_CACHE_KEY,cache)}last()};
   getImg(p,true).then(u=>u?put(u,onRemoteFail):last());
 }
+const speechEngine=()=>window.speechSynthesis||window.webkitSpeechSynthesis;
+const speechUtterance=()=>window.SpeechSynthesisUtterance||window.webkitSpeechSynthesisUtterance;
 function speakName(p,control){
-  if(!('speechSynthesis' in window)){if(control)control.textContent='Voice unavailable';return}
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p.la);u.lang='en-US';u.rate=.78;u.pitch=1;
+  const speech=speechEngine(),Utterance=speechUtterance();
+  if(!speech||!Utterance){if(control){control.textContent='Use Chrome';control.title='This mobile browser does not support speech';}return}
+  speech.cancel();const u=new Utterance(p.la);u.lang='en-US';u.rate=.78;u.pitch=1;
   if(control){control.classList.add('speaking');control.setAttribute('aria-label','Stop pronunciation');control.textContent='Stop';u.onend=()=>{control.classList.remove('speaking');control.setAttribute('aria-label','Pronounce scientific name');control.textContent='Listen'}}
-  speechSynthesis.speak(u);
+  let started=false;const start=()=>{if(started)return;started=true;speech.onvoiceschanged=null;speech.speak(u)};
+  speech.onvoiceschanged=start;setTimeout(start,250);if(speech.getVoices().length)start();
 }
 function voiceControl(p){const s=document.createElement('span');s.className='speak-name';s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-label','Pronounce scientific name');s.title='Pronounce scientific name';s.textContent='Listen';const go=e=>{e.preventDefault();e.stopPropagation();speakName(p,s)};s.onclick=go;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){go(e)}};return s}
 function card(p){const b=document.createElement('button');b.className='card';b.innerHTML=`<div class="ph"><span>${p.bn[0]}</span></div><div class="cb"><div class="bn">${p.bn}</div><div class="en">${p.en}</div><div class="latin-line"><i>${p.la}</i></div></div>`;b.querySelector('.latin-line').append(voiceControl(p));fillImg(b.firstChild,p);b.onclick=()=>openPlant(p);return b}
